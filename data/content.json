@@ -1,0 +1,146 @@
+[
+  {
+    "title": "Count rows per group",
+    "code": [
+      "SELECT country, COUNT(*) AS orders",
+      "FROM orders",
+      "GROUP BY country",
+      "ORDER BY orders DESC;"
+    ],
+    "head": [
+      "country",
+      "orders"
+    ],
+    "rows": [
+      [
+        "Egypt",
+        "128"
+      ],
+      [
+        "UAE",
+        "94"
+      ],
+      [
+        "KSA",
+        "71"
+      ]
+    ],
+    "tip": "GROUP BY collapses rows into one line per value. COUNT(*) counts the rows in each group."
+  },
+  {
+    "title": "Filter groups with HAVING",
+    "code": [
+      "SELECT customer_id,",
+      "       SUM(amount) AS total",
+      "FROM orders",
+      "GROUP BY customer_id",
+      "HAVING SUM(amount) > 1000;"
+    ],
+    "head": [
+      "customer_id",
+      "total"
+    ],
+    "rows": [
+      [
+        "C-104",
+        "2450"
+      ],
+      [
+        "C-221",
+        "1830"
+      ],
+      [
+        "C-087",
+        "1120"
+      ]
+    ],
+    "tip": "WHERE filters rows before grouping. HAVING filters the groups after they are built."
+  },
+  {
+    "title": "Find customers with no orders",
+    "code": [
+      "SELECT c.name",
+      "FROM customers c",
+      "LEFT JOIN orders o",
+      "  ON o.customer_id = c.id",
+      "WHERE o.id IS NULL;"
+    ],
+    "head": [
+      "name"
+    ],
+    "rows": [
+      [
+        "Mona"
+      ],
+      [
+        "Hassan"
+      ]
+    ],
+    "tip": "A LEFT JOIN keeps every customer. Rows with no match have NULL on the orders side, so IS NULL finds them."
+  },
+  {
+    "title": "Rank inside each department",
+    "code": [
+      "SELECT name, dept, salary,",
+      "  RANK() OVER (",
+      "    PARTITION BY dept",
+      "    ORDER BY salary DESC",
+      "  ) AS rnk",
+      "FROM staff;"
+    ],
+    "head": [
+      "name",
+      "dept",
+      "rnk"
+    ],
+    "rows": [
+      [
+        "Salma",
+        "Sales",
+        "1"
+      ],
+      [
+        "Omar",
+        "Sales",
+        "2"
+      ],
+      [
+        "Nour",
+        "IT",
+        "1"
+      ]
+    ],
+    "tip": "PARTITION BY restarts the ranking for each department. Use ROW_NUMBER() if you need no ties."
+  },
+  {
+    "title": "Label rows with CASE WHEN",
+    "code": [
+      "SELECT name,",
+      "  CASE",
+      "    WHEN score >= 90 THEN 'A'",
+      "    WHEN score >= 75 THEN 'B'",
+      "    ELSE 'C'",
+      "  END AS grade",
+      "FROM exams;"
+    ],
+    "head": [
+      "name",
+      "grade"
+    ],
+    "rows": [
+      [
+        "Ali",
+        "A"
+      ],
+      [
+        "Sara",
+        "B"
+      ],
+      [
+        "Youssef",
+        "C"
+      ]
+    ],
+    "tip": "CASE checks conditions top to bottom and stops at the first match. Put the strictest rule first."
+  }
+]
